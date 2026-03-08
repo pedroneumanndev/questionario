@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Questionario - Pascoa Solidaria</title>
+  <style>
+    :root {
+      --bg: #f7f4ef;
+      --surface: #ffffff;
+      --text: #2f1a12;
+      --muted: #7e685b;
+      --line: #e5ddd5;
+      --brand: #5f2f1f;
+      --brand-2: #7a3d29;
+      --option-bg: #fcfaf8;
+      --option-hover: #f4ece5;
+      --selected-bg: #fff3ea;
+      --selected-line: #9a5339;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      width: 100%;
+      min-height: 100%;
+      background: var(--bg);
+      font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    }
+
+    body {
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: #ffffffd9;
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+      padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
+    }
+
+    .site-header-inner,
+    .site-footer-inner {
+      width: min(100%, 720px);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--brand);
+    }
+
+    .campaign-badge {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 6px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #fff;
+    }
+
+    .quiz-view {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: block;
+      padding: 18px 10px;
+    }
+
+    .quiz-card {
+      width: min(100%, 760px);
+      margin: 0 auto;
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 26px 22px;
+      box-shadow: 0 22px 44px rgba(28, 16, 12, 0.1);
+      border: 1px solid var(--line);
+    }
+
+    .quiz-kicker {
+      margin: 0 0 8px;
+      color: var(--brand-2);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .quiz-progress {
+      margin: 0;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .quiz-question {
+      margin: 12px 0 18px;
+      color: var(--text);
+      font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+      font-size: 26px;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+
+    .quiz-progress-bar {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: #efe8e1;
+      margin: 10px 0 4px;
+      overflow: hidden;
+    }
+
+    .quiz-progress-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--brand) 0%, var(--brand-2) 100%);
+      transition: width 0.25s ease;
+    }
+
+    .quiz-form {
+      display: grid;
+      max-height: 62vh;
+      overflow: auto;
+      padding-right: 4px;
+      margin-bottom: 18px;
+      gap: 16px;
+    }
+
+    .quiz-item {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      background: #fffdfb;
+    }
+
+    .quiz-item-question {
+      margin: 0 0 10px;
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 0;
+    }
+
+    .quiz-option {
+      width: 100%;
+      text-align: left;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--option-bg);
+      color: var(--text);
+      padding: 16px 14px;
+      font-size: 17px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .quiz-option:hover {
+      background: var(--option-hover);
+      border-color: #d2c4b8;
+    }
+
+    .quiz-option.selected {
+      background: var(--selected-bg);
+      border-color: var(--selected-line);
+      color: var(--brand);
+      transform: translateY(-1px);
+    }
+
+    .quiz-confirm-btn {
+      width: 100%;
+      min-height: 58px;
+      border: 0;
+      border-radius: 14px;
+      background: linear-gradient(180deg, var(--brand-2) 0%, var(--brand) 100%);
+      color: #fff;
+      font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.02em;
+    }
+
+    .quiz-confirm-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .quiz-finish {
+      display: none;
+      text-align: center;
+      color: var(--text);
+    }
+
+    .quiz-finish h3 {
+      margin: 0 0 8px;
+      font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+      font-size: 34px;
+    }
+
+    .quiz-finish p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .site-footer {
+      background: #ffffffd9;
+      border-top: 1px solid var(--line);
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    }
+
+    .site-footer p {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    @media (max-width: 430px) {
+      .quiz-card {
+        padding: 22px 18px;
+      }
+
+      .quiz-question {
+        font-size: 27px;
+      }
+
+      .quiz-option {
+        font-size: 16px;
+        padding: 14px 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <h1 class="brand">Cacau Show</h1>
+      <p class="campaign-badge">Pascoa Solidaria</p>
+    </div>
+  </header>
+
+  <section class="quiz-view" aria-label="Questionario da campanha">
+    <article class="quiz-card" id="quizCard">
+      <p class="quiz-kicker">Pascoa Solidaria</p>
+      <p class="quiz-progress" id="quizProgress">Responda todas as perguntas para concluir o questionario.</p>
+      <h1 class="quiz-question">Questionario completo</h1>
+      <div class="quiz-form" id="quizForm"></div>
+      <button class="quiz-confirm-btn" id="quizConfirmBtn" type="button" disabled>Enviar respostas</button>
+      <div class="quiz-finish" id="quizFinish">
+        <h3>Questionario concluido</h3>
+        <p>Obrigado por participar da campanha.</p>
+      </div>
+    </article>
+  </section>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <p>Campanha Social 2026</p>
+      <p>Questionario oficial</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var quizCard = document.getElementById("quizCard");
+      var quizProgress = document.getElementById("quizProgress");
+      var quizForm = document.getElementById("quizForm");
+      var quizConfirmBtn = document.getElementById("quizConfirmBtn");
+      var quizFinish = document.getElementById("quizFinish");
+
+      var questionnaire = [
+        { question: "Qual e a sua faixa de renda mensal familiar?", options: ["Ate 1 salario minimo", "Entre 1 e 2 salarios minimos", "Entre 2 e 4 salarios minimos", "Acima de 4 salarios minimos"] },
+        { question: "Quantas pessoas vivem atualmente na sua residencia?", options: ["Moro sozinho(a)", "2 pessoas", "3 a 4 pessoas", "5 ou mais pessoas"] },
+        { question: "Com que frequencia voce costuma comprar chocolates ou produtos de Pascoa?", options: ["Todos os anos", "Apenas em algumas Pascoas", "Raramente", "Quase nunca"] },
+        { question: "Na sua opiniao, o preco dos ovos de Pascoa atualmente e:", options: ["Muito acessivel", "Razoavel", "Alto", "Muito alto"] },
+        { question: "Caso tivesse acesso a condicoes especiais, voce participaria de campanhas de Pascoa com precos mais acessiveis?", options: ["Sim", "Talvez", "Nao"] },
+        { question: "Voce ja comprou produtos da Cacau Show anteriormente?", options: ["Sim, frequentemente", "Sim, algumas vezes", "Ja ouvi falar, mas nunca comprei", "Nao conheco a marca"] },
+        { question: "Qual desses fatores mais influencia sua decisao ao comprar chocolate?", options: ["Preco", "Qualidade do produto", "Marca", "Indicacao de outras pessoas"] },
+        { question: "Voce acredita que campanhas solidarias de grandes marcas podem ajudar mais pessoas a participarem de datas especiais como a Pascoa?", options: ["Sim, com certeza", "Sim, em parte", "Talvez", "Nao"] },
+        { question: "Se selecionado para a campanha Pascoa Solidaria, voce estaria disposto a compartilhar sua experiencia com outras pessoas?", options: ["Sim", "Talvez", "Nao"] },
+        { question: "Como voce ficou sabendo da campanha Pascoa Solidaria?", options: ["Redes sociais", "Indicacao de amigos", "Anuncio na internet", "Outros"] }
+      ];
+      var responses = questionnaire.map(function () { return ""; });
+
+      function updateSubmitState() {
+        var answered = responses.filter(function (value) { return Boolean(value); }).length;
+        quizConfirmBtn.disabled = answered !== questionnaire.length;
+        quizProgress.textContent = "Perguntas respondidas: " + answered + " de " + questionnaire.length;
+      }
+
+      function renderQuestionnaire() {
+        quizForm.innerHTML = "";
+
+        questionnaire.forEach(function (item, questionIndex) {
+          var itemBlock = document.createElement("section");
+          itemBlock.className = "quiz-item";
+
+          var questionEl = document.createElement("p");
+          questionEl.className = "quiz-item-question";
+          questionEl.textContent = (questionIndex + 1) + ". " + item.question;
+
+          var optionsWrap = document.createElement("div");
+          optionsWrap.className = "quiz-options";
+
+          item.options.forEach(function (optionText) {
+            var optionBtn = document.createElement("button");
+            optionBtn.type = "button";
+            optionBtn.className = "quiz-option";
+            optionBtn.textContent = optionText;
+
+            optionBtn.addEventListener("click", function () {
+              responses[questionIndex] = optionText;
+              Array.prototype.slice.call(optionsWrap.children).forEach(function (node) {
+                node.classList.remove("selected");
+              });
+              optionBtn.classList.add("selected");
+              updateSubmitState();
+            });
+
+            optionsWrap.appendChild(optionBtn);
+          });
+
+          itemBlock.appendChild(questionEl);
+          itemBlock.appendChild(optionsWrap);
+          quizForm.appendChild(itemBlock);
+        });
+
+        updateSubmitState();
+      }
+
+      function finishQuestionnaire(answers) {
+        quizProgress.style.display = "none";
+        quizForm.style.display = "none";
+        quizConfirmBtn.style.display = "none";
+        quizFinish.style.display = "block";
+        quizCard.setAttribute("data-answers", JSON.stringify(answers));
+      }
+
+      quizConfirmBtn.addEventListener("click", function () {
+        if (quizConfirmBtn.disabled) return;
+
+        var answers = questionnaire.map(function (item, index) {
+          return {
+            question: item.question,
+            answer: responses[index]
+          };
+        });
+        finishQuestionnaire(answers);
+      });
+
+      renderQuestionnaire();
+    })();
+  </script>
+</body>
+</html>
